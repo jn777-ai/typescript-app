@@ -84,8 +84,8 @@ function App() {
 
       <div className="filters">
         <button onClick={() => setFilter('all')}>全体</button>
-        <button onClick={() => setFilter('undone')}>完了</button>
-        <button onClick={() => setFilter('done')}>未完了</button>
+        <button onClick={() => setFilter('done')}>完了</button>
+        <button onClick={() => setFilter('undone')}>未完了</button>
       </div>
 
       <ul>
