@@ -1,69 +1,52 @@
-# React + TypeScript + Vite
+# Escudo
+進捗管理機能付きのTODOアプリケーションです。UI/UXにこだわり、グラデーションを用いたモダンなデザインと、直感的な進捗可視化（プログレスバー）を実装しています。
+## アプリを作ったきっかけ
+最近はスケジュール管理やメール返信をAIに丸投げできる時代です。
+しかし、AIに頼りすぎることで「自分が何をしたか覚えていない」「思考が浅くなる」というAI依存による生産性低下が課題になっています。
+AIがスケジュールを自動生成してくれる時代だからこそ、自分の意思でタスクを書き出し、自分の手で完了をチェックするという思考の主導権を自分に戻すためのツールとして開発しました。
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+## 機能一覧
+タスク管理: タスクの追加、完了チェック、個別の削除機能。
+ステータスフィルタ: 「全体」「未完了」「完了済み」の切り替え表示。
+進捗可視化: 完了率に応じた動的なプログレスバー表示とパーセンテージ計算。
+一括操作: 完了済みタスクのみを一括で削除するクリーンアップ機能。
+レスポンシブデザイン: PC・スマホ両方のブラウザに最適化。
+## ページ
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 使用技術
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- **Frontend**
+  - ![React](https://img.shields.io/badge/React-18-20232a?style=flat-square&logo=react)
+  - ![Vite](https://img.shields.io/badge/Vite-5.0-646cff?style=flat-square&logo=vite)
+- **Language**
+  - ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178c6?style=flat-square&logo=typescript)
+- **Styling**
+  - ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3)
+  - ![GoogleFonts](https://img.shields.io/badge/Noto%20Sans%20JP-F44336?style=flat-square&logo=googlefonts)
+## 実装のこだわり
+型安全な開発:TypeScriptを使用し、タスクの型（Task）やフィルタの状態（Filter）を定義することで、バグの少ない開発を意識しました。
+計算プロパティの活用:tasks 状態から totalCount や progress を動的に算出することで、常に最新の統計情報が表示されるように設計しています。
+ユーザー体験 (UX):transition を用いた滑らかなプログレスバーの動きや、完了したアイテムへの打ち消し線など、視覚的に状態が伝わる工夫を施しました。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 開発環境の構築
+### リポジトリをクローン
+git clone https://github.com/shiramizu-junya/todo-app.git
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### ディレクトリへ移動
+cd todo-app
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### パッケージのインストール
+npm install
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### ローカルサーバーの起動
+npm run dev
+
+## ディレクトリ構成 (主要部分)Plaintextsrc/
+├── App.tsx       # メインロジック・コンポーネント
+├── App.css       # アプリケーション固有のスタイル
+├── main.tsx      # エントリポイント
+└── index.html    # HTMLテンプレート（Google Fonts読み込み等）
