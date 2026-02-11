@@ -35,22 +35,35 @@ AIがスケジュールを自動生成してくれる時代だからこそ、自
 型安全な開発:TypeScriptを使用し、タスクの型（Task）やフィルタの状態（Filter）を定義することで、バグの少ない開発を意識しました。
 計算プロパティの活用:tasks 状態から totalCount や progress を動的に算出することで、常に最新の統計情報が表示されるように設計しています。
 ユーザー体験 (UX):transition を用いた滑らかなプログレスバーの動きや、完了したアイテムへの打ち消し線など、視覚的に状態が伝わる工夫を施しました。
+## 画面
 
-## 開発環境の構築
-### リポジトリをクローン
-git clone https://github.com/shiramizu-junya/todo-app.git
+<p align="center">
+  <img width="674" height="810" alt="スクリーンショット 2026-02-11 19 33 03" src="https://github.com/user-attachments/assets/1fb1c95c-dc1d-4bf8-bc8d-c1fbc9236abc" />
+  <br>
+  <em>直感的な進捗バーを備えたUI</em>
+</p>
 
-### ディレクトリへ移動
-cd todo-app
+## 🚀 開発環境の構築
 
-### パッケージのインストール
+```bash
+# リポジトリをクローン
+git clone [https://github.com/jn777-ai/typescript-app.git](https://github.com/jn777-ai/typescript-app.git)
+
+# ディレクトリへ移動
+cd typescript-app
+
+# パッケージのインストール
 npm install
 
-### ローカルサーバーの起動
+# ローカルサーバーの起動
 npm run dev
+```
 
-## ディレクトリ構成 (主要部分)Plaintextsrc/
-├── App.tsx       # メインロジック・コンポーネント
-├── App.css       # アプリケーション固有のスタイル
-├── main.tsx      # エントリポイント
-└── index.html    # HTMLテンプレート（Google Fonts読み込み等）
+## ディレクトリ構成 (主要部分)
+
+```text
+src/
+├── App.tsx        # メインロジック・コンポーネント
+├── App.css        # アプリケーション固有のスタイル
+├── main.tsx       # エントリポイント
+└── index.html     # HTMLテンプレート（Google Fonts読み込み等）
